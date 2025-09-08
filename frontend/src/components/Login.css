@@ -1,0 +1,14 @@
+.container{
+   display: flex;
+   align-items: center;
+   width: 100vh;
+    height: 100vh;
+    justify-content: center;
+}
+
+form {
+   
+}
+label{
+    font-size: 20px;
+}
