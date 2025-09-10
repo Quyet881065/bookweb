@@ -7,6 +7,7 @@ import com.van.profile.mapper.UserProfileMapper;
 import com.van.profile.repository.UserProfileRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -29,6 +30,8 @@ public class UserImplService {
                 .orElseThrow(() -> new RuntimeException("Profile not found"));
         return userProfileMapper.toUserProfileResponse(userProfile);
     }
+
+    @PreAuthorize("hasRole('ADMIN')")
     public List<UserProfileResponse> getAllProfile(){
         List<UserProfile> userProfile = userProfileRepository.findAll();
         List<UserProfileResponse> userProfileResponses = new ArrayList<>();
