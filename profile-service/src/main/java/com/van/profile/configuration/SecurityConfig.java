@@ -21,7 +21,7 @@ public class SecurityConfig {
         this.customAccessDeniedHandler = customAccessDeniedHandler;
     }
 
-    private  final String[] PUBLIC_ENDPOINTS = {};
+    private  final String[] PUBLIC_ENDPOINTS = {"/internal/users"};
 
     @Bean
     SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
